@@ -166,7 +166,8 @@
 | POST | `/api/admin/unfreeze` | — | `{ok:true}` | frozen→active；**不动任何意向**（BR-06） |
 | POST | `/api/admin/trade/start` | — | `{intentId, name, phone}` | 系统**强制取队首**，不可指定；商品→frozen 且绑定 `tradingIntentId`；队列空则 409 |
 | POST | `/api/admin/trade/success` | — | `{ok:true}` | 需存在 trading 意向；商品→sold；trading 意向→success；其余未结束意向→`closed/unsold`；全部口令码因 closed/sold 自然失效；**不可撤销**，前端二次确认 |
-| POST | `/api/admin/trade/fail` | `{disposition:"void"\|"requeue"}` | `{ok:true}`，requeue 时附 `{newPasscode}` | 处置当前 trading 意向；随后队列非空→队首自动转 trading（自动递补）、商品保持 frozen 并更新 `frozenAt`；队空→商品 `resumed`；记 `resultAt`；若当前 trading 意向已被买家撤销，按 void 处理 |
+| POST | `/api/admin/trade/fail` | `{disposition:"void"\|"requeue"}` | `{ok:true}`，requeue 时附 `{newPasscode}` | 处置当前 trading 意向；随后队列非空→队首自动转 trading（自动递补）、商品保持 frozen 并更新 `frozenAt`；队空→商品 `resumed`；记 `resultAt` |
+| POST | `/api/admin/trade/advance` | — | `{ok:true, nextIntentId}` | 当前交易买家已撤销时由卖家确认；保留该意向的 `cancelled` 结局，然后按队列自动递补或恢复在售 |
 | GET | `/api/admin/history` | — | sold 商品列表，各附完整意向名单（姓名/电话/提交时间/outcome） | FR-S-08、BR-15 |
 
 ### 5.3 交易核心时序（标记失败为例）
@@ -183,8 +184,8 @@
 ## 6. 核心机制设计
 
 ### 6.1 状态机实现
-- 单一转移函数 `transition(product, event, payload)`：内部分支校验"当前状态 × 事件"合法性，非法即抛 409；合法则修改状态、联动意向、写时间戳、落盘。
-- 事件集：`PUBLISH / SUBMIT_INTENT / START_TRADE / FREEZE / UNFREEZE / MARK_SUCCESS / MARK_FAIL / CANCEL_INTENT`。
+- 单一转移函数 `transition(state, product, event, payload)`：路由负责鉴权和前置校验，转移函数负责修改状态、联动意向和写时间戳，成功后由路由统一落盘。
+- 事件集：`PUBLISH / SUBMIT_INTENT / START_TRADE / FREEZE / UNFREEZE / MARK_SUCCESS / MARK_FAIL / ADVANCE_CANCELLED / CANCEL_INTENT`。
 - `SUBMIT_INTENT`、`CANCEL_INTENT` 不改变商品状态（BR-01、BR-09），仅操作意向表。
 
 ### 6.2 先到先得与自动递补
