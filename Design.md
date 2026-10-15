@@ -94,7 +94,6 @@
 | `domain`（3 实体 + 3 枚举） | 表结构映射；枚举以 `AttributeConverter` 存小写字面量 | §4 |
 | `DataMigrationRunner` | 一次性导入旧 `data.json`；无卖家时创建默认账号 | NFR-02、可移植性 |
 | `ShoppingApplication` | 启动期自举 `data/`、`uploads/` 目录（§6.6） | 可移植性 |
-| `store` | `load_db()` 启动加载、`save_db()` 原子写盘、ID 发号 | NFR-02 |
 | 装饰器 `require_auth` | 拦截未登录的后台请求 | FR-S-01 |
 
 ### 3.2 设计原则
