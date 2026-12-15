@@ -10,7 +10,7 @@
 - [第4次阶段性评审报告](第4次阶段性评审报告)
 - [第5次阶段性评审报告](第5次阶段性评审报告)
 - [第6次阶段性评审报告](第6次阶段性评审报告)
-- [第二组第六次评审报告PPT](https://raw.githubusercontent.com/wiki/hds556/se-course-project/%E7%AC%AC%E4%BA%8C%E7%BB%84%E7%AC%AC%E5%85%AD%E6%AC%A1%E8%AF%84%E5%AE%A1%E6%8A%A5%E5%91%8A.pptx)
+- [第二组第六次评审报告PPT](https://raw.githubusercontent.com/hds556/se-course-project/projectDa/%E7%AC%AC%E4%BA%8C%E7%BB%84%E7%AC%AC%E5%85%AD%E6%AC%A1%E8%AF%84%E5%AE%A1%E6%8A%A5%E5%91%8A.pptx)
 
 - [阶段性成果验收](阶段性成果验收)
 - [第1次成果验收](第1次成果验收)
